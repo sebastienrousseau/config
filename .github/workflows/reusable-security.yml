@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 # Reusable supply-chain and security analysis for the configuration family.
@@ -80,7 +80,7 @@ jobs:
           set -euo pipefail
           checker="${RUNNER_TEMP}/check-audit-exceptions.mjs"
           cat > "${checker}" <<'CHECKER'
-          // SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+          // SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
           // SPDX-License-Identifier: Apache-2.0 OR MIT
 
           /**
