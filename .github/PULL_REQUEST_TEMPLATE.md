@@ -1,16 +1,30 @@
-## Description
+<!--
+PR description template. Global rule: see ~/Code/AGENTS.md §4 "PR Descriptions"
+and §3 "Key Release Invariants" (aligned with https://github.com/sebastienrousseau/passmcp/releases/tag/v0.0.5).
+-->
 
-Please include a summary of the change and which issue is fixed.
+This PR {{announces what it does, in one plain line}}.
 
-## Type of Change
+{{BLUF_LINE_2: why it matters or the outcome, in one plain line}}
 
-- [ ] Bug fix (non-breaking change fixing an issue)
-- [ ] New feature (non-breaking change adding functionality)
-- [ ] Breaking change (fix or feature causing existing functionality to change)
-- [ ] Documentation update
+## Highlights ⭐️
 
-## Verification & Testing
+- **{{HEADLINE}}**: {{one or two plain sentences on what changed for the user}}.
 
-- [ ] Ran `npm test` locally with 0 errors.
-- [ ] Updated TypeScript definitions (`index.d.ts`) if signatures changed.
-- [ ] Signed all commits (`git commit -S`).
+## What's Changed
+
+- `{{COMMIT_SUBJECT}}` by @{{AUTHOR}}
+
+## Validation
+
+- `{{COMMAND}}`: {{result, with numbers}}.
+
+## Checksums
+
+SHA-256 of the artifacts produced by `{{BUILD_COMMAND}}` on this branch:
+
+```text
+{{SHA256}}  {{ARTIFACT_PATH}}
+```
+
+**Full Changelog**: {{COMPARE_URL}}
