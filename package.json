@@ -1,6 +1,6 @@
 {
   "name": "@sebastienrousseau/config",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "Master configuration suite aggregating the @sebastienrousseau JavaScript and web tooling configurations",
   "author": "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>",
   "license": "Apache-2.0 OR MIT",
@@ -155,29 +155,29 @@
     "demo": "vhs .github/demo.tape"
   },
   "dependencies": {
-    "@sebastienrousseau/biome-config": "^0.0.9",
-    "@sebastienrousseau/browserslist-config": "^0.0.9",
+    "@sebastienrousseau/biome-config": "^0.0.10",
+    "@sebastienrousseau/browserslist-config": "^0.0.10",
     "@sebastienrousseau/c8-config": "^0.0.9",
-    "@sebastienrousseau/commitlint-config": "^0.0.9",
-    "@sebastienrousseau/docker-config": "^0.0.9",
+    "@sebastienrousseau/commitlint-config": "^0.0.10",
+    "@sebastienrousseau/docker-config": "^0.0.10",
     "@sebastienrousseau/eslint-config": "^0.0.9",
-    "@sebastienrousseau/jsdoc-config": "^0.0.9",
-    "@sebastienrousseau/knip-config": "^0.0.9",
-    "@sebastienrousseau/lefthook-config": "^0.0.9",
-    "@sebastienrousseau/markdownlint-config": "^0.0.9",
-    "@sebastienrousseau/mocha-config": "^0.0.9",
-    "@sebastienrousseau/oxlint-config": "^0.0.9",
-    "@sebastienrousseau/playwright-config": "^0.0.9",
-    "@sebastienrousseau/prettier-config": "^0.0.9",
-    "@sebastienrousseau/size-limit-config": "^0.0.9",
+    "@sebastienrousseau/jsdoc-config": "^0.0.10",
+    "@sebastienrousseau/knip-config": "^0.0.10",
+    "@sebastienrousseau/lefthook-config": "^0.0.10",
+    "@sebastienrousseau/markdownlint-config": "^0.0.10",
+    "@sebastienrousseau/mocha-config": "^0.0.10",
+    "@sebastienrousseau/oxlint-config": "^0.0.10",
+    "@sebastienrousseau/playwright-config": "^0.0.10",
+    "@sebastienrousseau/prettier-config": "^0.0.10",
+    "@sebastienrousseau/size-limit-config": "^0.0.10",
     "@sebastienrousseau/stylelint-config": "^0.0.10",
-    "@sebastienrousseau/tailwindcss-config": "^0.0.9",
-    "@sebastienrousseau/tsconfig-config": "^0.0.9",
-    "@sebastienrousseau/vitest-config": "^0.0.9"
+    "@sebastienrousseau/tailwindcss-config": "^0.0.10",
+    "@sebastienrousseau/tsconfig-config": "^0.0.10",
+    "@sebastienrousseau/vitest-config": "^0.0.10"
   },
   "peerDependencies": {
-    "@sebastienrousseau/remark-config": "^0.0.7",
-    "@sebastienrousseau/semantic-release-config": "^0.0.7"
+    "@sebastienrousseau/remark-config": "^0.0.9",
+    "@sebastienrousseau/semantic-release-config": "^0.0.10"
   },
   "peerDependenciesMeta": {
     "@sebastienrousseau/remark-config": {

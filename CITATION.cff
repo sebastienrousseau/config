@@ -5,11 +5,11 @@ type: software
 authors:
   - family-names: Rousseau
     given-names: Sebastien
-    email: sebastian.rousseau@gmail.com
+    email: sebastienrousseau@users.noreply.github.com
 repository-code: "https://github.com/sebastienrousseau/config"
 url: "https://github.com/sebastienrousseau/config"
 license: "Apache-2.0 OR MIT"
-version: 0.0.9
-date-released: "2026-11-16"
+version: 0.0.10
+date-released: "2026-12-13"
 abstract: >-
   Master configuration suite aggregating the @sebastienrousseau JavaScript and web tooling configurations.
