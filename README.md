@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="./config.svg" alt="@sebastienrousseau/config logo" width="128" />
+  <img src="https://cloudcdn.pro/config/v1/logos/config.svg" alt="@sebastienrousseau/config logo" width="128" />
 </p>
 
 <h1 align="center">@sebastienrousseau/config</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/demo.gif" alt="Terminal demo: named ESM imports and a subpath import of the presets, the error an uninstalled optional peer raises, and the test suite passing" width="100%" />
+  <img src="https://cloudcdn.pro/config/v1/images/demo-0.0.11.gif" alt="Terminal demo: named ESM imports and a subpath import of the presets, the error an uninstalled optional peer raises, and the test suite passing" width="100%" />
 </p>
 
 ---

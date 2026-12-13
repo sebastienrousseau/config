@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.0.11] - 2026-12-13
+
+### Fixed
+
+- Serve the `README.md` brand logo (`https://cloudcdn.pro/config/v1/logos/config.svg`) and terminal demo (`https://cloudcdn.pro/config/v1/images/demo-0.0.11.gif`) from `cloudcdn.pro` instead of relative repository paths so both render on `npmjs.com`.
+- Update `SECURITY.md` supported version table from placeholder `1.x` entries to the active `0.0.11` release line.
+
 ## [0.0.10] - 2026-12-13
 
 ### Security
