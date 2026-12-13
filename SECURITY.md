@@ -1,11 +1,15 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Security Policy
 
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x     | :white_check_mark: |
-| < 1.0   | :x:                |
+While pre-`1.0`, the latest released `0.0.x` version receives security fixes; older `0.0.x` versions do not.
+
+| Version | Supported |
+| :--- | :---: |
+| `0.0.11` | Yes |
+| `< 0.0.11` | No |
 
 ## Reporting a Vulnerability
 
