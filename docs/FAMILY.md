@@ -5,8 +5,8 @@
 Every package in the `@sebastienrousseau` configuration family, what it
 configures, the shape it exports, the files it ships and what validates it.
 
-All of them are at version **0.0.7**, licensed Apache-2.0 OR MIT, require
-Node 20 or newer, and are held to one standard by
+All of them are licensed Apache-2.0 OR MIT, require Node 20 or newer, and are
+held to one standard by
 [`@sebastienrousseau/config-kit`](https://github.com/sebastienrousseau/config-kit).
 
 `scripts/check-family.mjs` verifies this table against the registry on every

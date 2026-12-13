@@ -2,25 +2,32 @@
 
 ## [Unreleased]
 
+## [0.0.10] - 2026-12-13
+
 ### Security
 
--  npm overrides raise `glob` to ^14.0.6, `minimatch` to ^11.0.9 and add
+-  npm overrides raise `glob` to ^14.0.6, `minimatch` to ^11.0.10 and add
     `cross-spawn ^7.1.2`, moving `package-lock.json` off glob 14.0.3
     (GHSA-qxr8-q827-836c), minimatch 11.0.4 (GHSA-cf2h-pxjq-68xw,
-    GHSA-hqmv-qgp3-jx75, GHSA-c859-jr93-m5j4) and cross-spawn 7.0.6
-    (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh). minimatch 11.0.9 pulls
-    `@isaacs/nonrecursive-glob-match` from 1.0.3 to 1.1.0.
+    GHSA-hqmv-qgp3-jx75, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w) and
+    cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh).
 
 ### Changed
 
--  Nine family presets move off 0.0.7: stylelint-config to 0.0.10, and
-    browserslist, prettier, jsdoc, vitest, c8, lefthook, markdownlint and
-    oxlint configs to 0.0.9.
+-  Synchronize family preset dependencies to `^0.0.10` across seventeen
+    JavaScript presets (`biome`, `browserslist`, `commitlint`, `docker`,
+    `jsdoc`, `knip`, `lefthook`, `markdownlint`, `mocha`, `oxlint`,
+    `playwright`, `prettier`, `size-limit`, `stylelint`, `tailwindcss`,
+    `tsconfig`, and `vitest`), keep `c8` and `eslint` at `^0.0.9`, and raise
+    optional peer ranges for `remark-config` (`^0.0.9`) and
+    `semantic-release-config` (`^0.0.10`).
 -  `reusable-security.yml`'s OSV scan honours `.github/security-exceptions.json`:
     a passing audit gate writes the exceptions as `osv-scanner.toml`, each
     ignore lapsing on the exception's expiry, so OSV no longer fails on an
     advisory the register already accepts. A committed `osv-scanner.toml` is
     refused. See `docs/POLICIES.md`.
+-  Align repository governance and L3 compliance metadata (`.compliance.yml`,
+    `CITATION.cff`, and SHA-pinned GitHub Actions workflows).
 
 ## [0.0.9] - 2026-11-16
 
