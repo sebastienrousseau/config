@@ -1,6 +1,6 @@
 {
   "name": "@sebastienrousseau/config",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Master configuration suite aggregating the @sebastienrousseau JavaScript and web tooling configurations",
   "author": "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>",
   "license": "Apache-2.0 OR MIT",
@@ -145,7 +145,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "node test/test.js && node test/exports.test.js && node test/optional-peers.test.js && node test/esm.test.mjs && node test/audit-exceptions.test.mjs && node scripts/embed-audit-checker.mjs --check",
+    "test": "node test/test.js && node test/exports.test.js && node test/optional-peers.test.js && node test/esm.test.mjs && node test/audit-exceptions.test.mjs && node test/api-shape.test.mjs && node scripts/embed-audit-checker.mjs --check",
     "lint": "npm run lint:js && npm run lint:format && npm run lint:types && npm run lint:md",
     "check:family": "node scripts/check-family.mjs",
     "lint:js": "eslint --max-warnings 0 .",
@@ -196,12 +196,12 @@
     "glob": "^14.0.6",
     "katex": "^0.18.2",
     "markdown-it": "^14.3.3",
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.25",
     "postcss-selector-parser": "^7.1.6",
     "re2js": "^2.8.7",
     "serialize-javascript": "^7.1.4",
     "source-map-js": "^1.2.2",
-    "vite": "^8.2.4"
+    "vite": "~8.3.8"
   },
   "prettier": "@sebastienrousseau/prettier-config"
 }

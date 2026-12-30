@@ -435,7 +435,8 @@ jobs:
       # For a configuration package the public API is the shape of the object
       # it exports: removing or retyping a key breaks a consumer just as surely
       # as deleting a function. Compare against what is actually on the
-      # registry, and fail on removals and type changes. Additions are fine.
+      # registry, and fail on removals and type changes that the changelog does
+      # not announce as breaking. Additions are fine.
       - name: Compare the exported shape against the published release
         shell: bash
         run: |
@@ -450,45 +451,100 @@ jobs:
           npm pack "${name}@${published}" --silent >/dev/null
           tar xzf ./*.tgz
           cd "${GITHUB_WORKSPACE}"
-          node -e '
-            const path = require("node:path");
-            const shape = (o, depth = 0) => {
-              if (o === null || typeof o !== "object" || depth > 2) {
-                return Array.isArray(o) ? "array" : typeof o;
-              }
-              if (Array.isArray(o)) return "array";
-              return Object.fromEntries(
-                Object.keys(o).sort().map((k) => [k, shape(o[k], depth + 1)]),
-              );
-            };
-            const flat = (o, p = "", out = {}) => {
-              // A preset that exports a primitive (a Dockerfile as a string,
-              // say) reaches here as the type name. Iterating that would
-              // compare the word "string" character by character, which is
-              // both meaningless and silently passes.
-              if (typeof o !== "object" || o === null) return { "": o };
-              for (const [k, v] of Object.entries(o)) {
-                const key = p ? p + "." + k : k;
-                if (v && typeof v === "object") flat(v, key, out);
-                else out[key] = v;
-              }
-              return out;
-            };
-            const before = flat(shape(require(path.join(process.env.RUNNER_TEMP, "baseline", "package", "index.cjs"))));
-            const after = flat(shape(require(path.join(process.cwd(), "index.cjs"))));
-            const removed = Object.keys(before).filter((k) => !(k in after));
-            const retyped = Object.keys(before).filter((k) => k in after && before[k] !== after[k]);
-            for (const k of removed) console.log("::error::removed from the public shape: " + k);
-            for (const k of retyped) console.log("::error::type changed: " + k + " was " + before[k] + ", now " + after[k]);
-            const added = Object.keys(after).filter((k) => !(k in before)).length;
-            if (removed.length || retyped.length) {
-              console.log("breaking: " + removed.length + " removed, " + retyped.length + " retyped");
-              process.exit(1);
+          # The checker below is scripts/check-api-shape.mjs, written here by
+          # scripts/embed-audit-checker.mjs.
+          checker="${RUNNER_TEMP}/check-api-shape.mjs"
+          cat > "${checker}" <<'CHECKER'
+          // SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+          // SPDX-License-Identifier: Apache-2.0 OR MIT
+
+          /**
+           * Fail when a preset drops or retypes a setting without announcing it.
+           *
+           * For a configuration package the public API is the shape of the object it
+           * exports. A setting that is gone, or whose type changed, since the last
+           * published release fails unless the changelog announces it: an entry marked
+           * "**Breaking" in the section that is not released yet, naming the setting or
+           * a parent of it in backticks. Added settings are fine.
+           *
+           * Usage: node check-api-shape.mjs --before OLD.cjs --after NEW.cjs
+           *          --published 0.0.10 [--changelog CHANGELOG.md]
+           */
+
+          import { existsSync, readFileSync } from "node:fs";
+          import { createRequire } from "node:module";
+          import { resolve } from "node:path";
+          import { parseArgs } from "node:util";
+
+          const { values: options } = parseArgs({
+            options: {
+              before: { type: "string" },
+              after: { type: "string" },
+              published: { type: "string" },
+              changelog: { type: "string", default: "CHANGELOG.md" },
+            },
+          });
+          const require = createRequire(import.meta.url);
+
+          /** Each setting's path and type, three levels deep; an array is one setting. */
+          function settings(value, path = "", depth = 0) {
+            if (value === null || typeof value !== "object" || depth > 2) {
+              return [[path, Array.isArray(value) ? "array" : typeof value]];
             }
-            console.log("compatible with " + process.env.PUBLISHED + ": " + added + " added, nothing removed or retyped");
-          '
-        env:
-          PUBLISHED: ${{ github.sha }}
+            if (Array.isArray(value)) {
+              return [[path, "array"]];
+            }
+            return Object.keys(value).flatMap((key) =>
+              settings(value[key], path ? `${path}.${key}` : key, depth + 1),
+            );
+          }
+
+          /** The text of the newest changelog section, unless it is already published. */
+          function unreleased(changelog, published) {
+            const [, section = ""] = changelog.split(/^## /m);
+            return section.startsWith(`[${published}]`) ? "" : section;
+          }
+
+          /** Every name in backticks in an entry marked as breaking. */
+          function announced(section) {
+            const entries = section.split(/^(?=- |#)/m);
+            const breaking = entries.filter((entry) => /^- \*\*Breaking\b/.test(entry));
+            return breaking.flatMap((entry) =>
+              [...entry.matchAll(/`([^`]+)`/g)].map((match) => match[1]),
+            );
+          }
+
+          const before = new Map(settings(require(resolve(options.before))));
+          const after = new Map(settings(require(resolve(options.after))));
+          const text = existsSync(options.changelog)
+            ? readFileSync(options.changelog, "utf8")
+            : "";
+          const names = announced(unreleased(text, options.published));
+          const changed = [...before].filter(([path, type]) => after.get(path) !== type);
+          const isAnnounced = ([path]) =>
+            names.some((name) => path === name || path.startsWith(`${name}.`));
+
+          for (const change of changed) {
+            const [path, type] = change;
+            const what = after.has(path)
+              ? `type changed from ${type} to ${after.get(path)}`
+              : "removed";
+            const level = isAnnounced(change) ? "notice" : "error";
+            console.log(`::${level}::${path || "the export"}: ${what}`);
+          }
+          const silent = changed.filter((change) => !isAnnounced(change));
+          if (silent.length > 0) {
+            console.log(
+              `${silent.length} breaking change(s) since ${options.published} without a "**Breaking" changelog entry that names them`,
+            );
+            process.exit(1);
+          }
+          console.log(
+            `compatible with ${options.published}, or announced: ${changed.length} breaking change(s)`,
+          );
+          CHECKER
+          node "${checker}" --published "${published}" \
+            --before "${RUNNER_TEMP}/baseline/package/index.cjs" --after index.cjs
 
   # --------------------------------------------------------------- Packaging
   packaging:

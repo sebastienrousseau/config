@@ -94,7 +94,7 @@ jobs:
       # ----------------------------------------------------------------- Dart
       - name: Set up Dart
         if: inputs.language == 'dart'
-        uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
       - name: Validate analysis_options.yaml
         if: inputs.language == 'dart'
         shell: bash
@@ -207,7 +207,7 @@ jobs:
       # ------------------------------------------------------------------ PHP
       - name: Set up PHP
         if: inputs.language == 'php'
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2.41.0
         with:
           php-version: '8.3'
           tools: php-cs-fixer, phpstan
@@ -264,7 +264,7 @@ jobs:
       # -------------------------------------------------------------------- R
       - name: Set up R
         if: inputs.language == 'r'
-        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
       - name: Validate lintr configuration
         if: inputs.language == 'r'
         shell: bash

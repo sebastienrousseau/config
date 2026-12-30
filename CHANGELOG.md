@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [0.0.12] - 2026-12-30
+
+### Changed
+
+-  The "No API breakage" job of `reusable-ci.yml` accepts a removed or retyped
+    setting when a `**Breaking` entry of the unreleased changelog section names
+    it. Without one it still fails. Before, a preset could never drop a setting
+    its tool no longer accepts. The check is `scripts/check-api-shape.mjs`, with
+    tests.
+-  semver 7.8.6, postcss-selector-parser 7.2.1 and es-toolkit 1.54.0 in the
+    lockfile, and nine GitHub Actions updates.
+
+### Security
+
+-  The `vite` override moves to ~8.3.8, past GHSA-p4f5-76q4-ffq7. 8.4 is left
+    out for now: it adds a package, `napi-windows-process-start-time`.
+-  The `minimatch` override moves to ^11.0.25, past GHSA-p9q2-3w37-w9wr.
+
 ## [0.0.11] - 2026-12-13
 
 ### Fixed
