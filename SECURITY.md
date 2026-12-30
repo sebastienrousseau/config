@@ -8,8 +8,8 @@ While pre-`1.0`, the latest released `0.0.x` version receives security fixes; ol
 
 | Version | Supported |
 | :--- | :---: |
-| `0.0.11` | Yes |
-| `< 0.0.11` | No |
+| `0.0.12` | Yes |
+| `< 0.0.12` | No |
 
 ## Reporting a Vulnerability
 
